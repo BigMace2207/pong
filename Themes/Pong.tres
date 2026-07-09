@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://b8shdum1854b8"]
+
+[ext_resource type="FontFile" uid="uid://pfntoh0hj0y" path="res://Fonts/PressStart2P-vaV7.ttf" id="1_kucqn"]
+
+[resource]
+RichTextLabel/fonts/normal_font = ExtResource("1_kucqn")

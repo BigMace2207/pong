@@ -1,0 +1,18 @@
+[gd_resource type="Theme" format=3 uid="uid://ckygkpjrmq7p2"]
+
+[ext_resource type="Texture2D" uid="uid://brnbc1au7hhey" path="res://Sprites/UI/Logos/Logo_Ticket.png" id="1_d1owh"]
+[ext_resource type="FontFile" uid="uid://pfntoh0hj0y" path="res://Fonts/PressStart2P-vaV7.ttf" id="1_r8k0e"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r54i5"]
+texture = ExtResource("1_d1owh")
+modulate_color = Color(0.023529412, 0.5882353, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1owh"]
+texture = ExtResource("1_d1owh")
+modulate_color = Color(0.023529412, 0.5882353, 0, 1)
+
+[resource]
+Panel/styles/Tickets = SubResource("StyleBoxTexture_r54i5")
+Panel/styles/panel = SubResource("StyleBoxTexture_d1owh")
+RichTextLabel/colors/default_color = Color(0.023529412, 0.5882353, 0, 1)
+RichTextLabel/fonts/normal_font = ExtResource("1_r8k0e")

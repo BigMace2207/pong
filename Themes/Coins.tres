@@ -1,0 +1,13 @@
+[gd_resource type="Theme" format=3 uid="uid://ca1yvvk4sf740"]
+
+[ext_resource type="FontFile" uid="uid://pfntoh0hj0y" path="res://Fonts/PressStart2P-vaV7.ttf" id="1_b6oml"]
+[ext_resource type="Texture2D" uid="uid://dg3k6qd3x21ni" path="res://Sprites/UI/Logos/Logo_Coin.png" id="1_ev7aj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s7yu5"]
+texture = ExtResource("1_ev7aj")
+modulate_color = Color(0.9607843, 0.6901961, 0, 1)
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxTexture_s7yu5")
+RichTextLabel/colors/default_color = Color(0.96118945, 0.69129014, 1.1551381e-06, 1)
+RichTextLabel/fonts/normal_font = ExtResource("1_b6oml")
