@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://ca84gg7y00ah" path="res://Scenes/game_manager.gd" id="10_bmxlf"]
 [ext_resource type="Theme" uid="uid://ckygkpjrmq7p2" path="res://Themes/Tokens.tres" id="10_grg3l"]
 [ext_resource type="Texture2D" uid="uid://cirgngi7kv8qd" path="res://Sprites/UI/Shop/Shop_Item_Border.png" id="11_grg3l"]
+[ext_resource type="Script" uid="uid://bq7v5x3k2n8wm" path="res://Scenes/viewport_root.gd" id="12_vprt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rgh2o"]
 radius = 3.9999998
@@ -33,66 +34,78 @@ modulate_color = Color(0.023529412, 0.5882353, 0, 1)
 texture = ExtResource("11_grg3l")
 modulate_color = Color(0.9607843, 0.6901961, 0, 1)
 
-[node name="main" type="Node2D" unique_id=1634659952]
+[node name="Root" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("12_vprt")
 
-[node name="BackgroundBlack" type="Sprite2D" parent="." unique_id=1176631259]
+[node name="GameContainer" type="SubViewportContainer" parent="."]
+stretch = true
+
+[node name="GameViewport" type="SubViewport" parent="GameContainer"]
+size = Vector2i(1920, 1080)
+render_target_update_mode = 3
+
+[node name="main" type="Node2D" parent="GameContainer/GameViewport" unique_id=1634659952]
+
+[node name="BackgroundBlack" type="Sprite2D" parent="GameContainer/GameViewport/main" unique_id=1176631259]
 z_index = -1
 position = Vector2(0, -5.9999995)
 scale = Vector2(9, 9)
 texture = ExtResource("1_r150o")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1634256676]
+[node name="Camera2D" type="Camera2D" parent="GameContainer/GameViewport/main" unique_id=1634256676]
 zoom = Vector2(0.9, 0.9)
 
-[node name="Pong" type="Node2D" parent="." unique_id=809747703]
+[node name="Pong" type="Node2D" parent="GameContainer/GameViewport/main" unique_id=809747703]
 
-[node name="DividerWhite" type="Sprite2D" parent="Pong" unique_id=590292784]
+[node name="DividerWhite" type="Sprite2D" parent="GameContainer/GameViewport/main/Pong" unique_id=590292784]
 z_index = -1
 scale = Vector2(5, 5)
 texture = ExtResource("4_pbw6q")
 
-[node name="Ball" type="CharacterBody2D" parent="Pong" unique_id=885617790]
+[node name="Ball" type="CharacterBody2D" parent="GameContainer/GameViewport/main/Pong" unique_id=885617790]
 scale = Vector2(5, 5)
 collision_mask = 6
 script = ExtResource("4_v1gob")
 
-[node name="Sprite2D" type="Sprite2D" parent="Pong/Ball" unique_id=1501773282]
+[node name="Sprite2D" type="Sprite2D" parent="GameContainer/GameViewport/main/Pong/Ball" unique_id=1501773282]
 texture = ExtResource("2_idj7w")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pong/Ball" unique_id=748738057]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/main/Pong/Ball" unique_id=748738057]
 shape = SubResource("CircleShape2D_rgh2o")
 
-[node name="Wall_Bottom" type="StaticBody2D" parent="Pong" unique_id=108377555]
+[node name="Wall_Bottom" type="StaticBody2D" parent="GameContainer/GameViewport/main/Pong" unique_id=108377555]
 position = Vector2(1, 325)
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pong/Wall_Bottom" unique_id=41834506]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/main/Pong/Wall_Bottom" unique_id=41834506]
 position = Vector2(-1, 1)
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_rgh2o")
 
-[node name="Wall_Top" type="StaticBody2D" parent="Pong" unique_id=1890938771]
+[node name="Wall_Top" type="StaticBody2D" parent="GameContainer/GameViewport/main/Pong" unique_id=1890938771]
 position = Vector2(0, -326)
 collision_layer = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pong/Wall_Top" unique_id=192940680]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/main/Pong/Wall_Top" unique_id=192940680]
 scale = Vector2(1, 2)
 shape = SubResource("RectangleShape2D_rgh2o")
 
-[node name="Goal_Left" type="Area2D" parent="Pong" unique_id=1171140260]
+[node name="Goal_Left" type="Area2D" parent="GameContainer/GameViewport/main/Pong" unique_id=1171140260]
 position = Vector2(-586, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pong/Goal_Left" unique_id=916066303]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/main/Pong/Goal_Left" unique_id=916066303]
 shape = SubResource("RectangleShape2D_pbw6q")
 
-[node name="Goal_Right" type="Area2D" parent="Pong/Goal_Left" unique_id=1457655098]
+[node name="Goal_Right" type="Area2D" parent="GameContainer/GameViewport/main/Pong/Goal_Left" unique_id=1457655098]
 position = Vector2(1172, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pong/Goal_Left/Goal_Right" unique_id=1299643516]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/main/Pong/Goal_Left/Goal_Right" unique_id=1299643516]
 shape = SubResource("RectangleShape2D_pbw6q")
 
-[node name="Paddle_Left" type="CharacterBody2D" parent="Pong" unique_id=157041741 node_paths=PackedStringArray("ball")]
+[node name="Paddle_Left" type="CharacterBody2D" parent="GameContainer/GameViewport/main/Pong" unique_id=157041741 node_paths=PackedStringArray("ball")]
 position = Vector2(-498, 202)
 scale = Vector2(5, 5)
 collision_layer = 2
@@ -100,33 +113,33 @@ collision_mask = 0
 script = ExtResource("5_jw32o")
 ball = NodePath("../Ball")
 
-[node name="Sprite2D" type="Sprite2D" parent="Pong/Paddle_Left" unique_id=436763736]
+[node name="Sprite2D" type="Sprite2D" parent="GameContainer/GameViewport/main/Pong/Paddle_Left" unique_id=436763736]
 texture = ExtResource("3_rgh2o")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pong/Paddle_Left" unique_id=1790080865]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/main/Pong/Paddle_Left" unique_id=1790080865]
 position = Vector2(0, 1.2159347e-06)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_v1gob")
 
-[node name="Paddle_Right" type="CharacterBody2D" parent="Pong" unique_id=1455363760 groups=["paddles", "player"]]
+[node name="Paddle_Right" type="CharacterBody2D" parent="GameContainer/GameViewport/main/Pong" unique_id=1455363760 groups=["paddles", "player"]]
 position = Vector2(500, -201)
 scale = Vector2(5, 5)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("6_v1gob")
 
-[node name="Sprite2D" type="Sprite2D" parent="Pong/Paddle_Right" unique_id=2070487087]
+[node name="Sprite2D" type="Sprite2D" parent="GameContainer/GameViewport/main/Pong/Paddle_Right" unique_id=2070487087]
 texture = ExtResource("3_rgh2o")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Pong/Paddle_Right" unique_id=1065264443]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameContainer/GameViewport/main/Pong/Paddle_Right" unique_id=1065264443]
 position = Vector2(0, 1.2159347e-06)
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_v1gob")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1176405707]
+[node name="UI" type="CanvasLayer" parent="GameContainer/GameViewport/main" unique_id=1176405707]
 follow_viewport_enabled = true
 
-[node name="Pong_Border" type="NinePatchRect" parent="UI" unique_id=1203548690]
+[node name="Pong_Border" type="NinePatchRect" parent="GameContainer/GameViewport/main/UI" unique_id=1203548690]
 offset_left = -583.0
 offset_top = -330.0
 offset_right = -194.66666
@@ -141,7 +154,7 @@ patch_margin_bottom = 2
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="Coins" type="Control" parent="UI" unique_id=1923865358]
+[node name="Coins" type="Control" parent="GameContainer/GameViewport/main/UI" unique_id=1923865358]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 240.0
@@ -149,7 +162,7 @@ offset_top = -509.0
 offset_right = 240.0
 offset_bottom = -509.0
 
-[node name="Coins Label" type="RichTextLabel" parent="UI/Coins" unique_id=1184938788]
+[node name="Coins Label" type="RichTextLabel" parent="GameContainer/GameViewport/main/UI/Coins" unique_id=1184938788]
 layout_mode = 0
 offset_right = 100.0
 offset_bottom = 96.0
@@ -162,7 +175,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Counter" type="RichTextLabel" parent="UI/Coins" unique_id=1181480775]
+[node name="Counter" type="RichTextLabel" parent="GameContainer/GameViewport/main/UI/Coins" unique_id=1181480775]
 layout_mode = 0
 offset_left = 164.125
 offset_right = 264.12476
@@ -175,7 +188,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Tokens" type="Control" parent="UI" unique_id=737021285]
+[node name="Tokens" type="Control" parent="GameContainer/GameViewport/main/UI" unique_id=737021285]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 240.0
@@ -183,7 +196,7 @@ offset_top = -578.0
 offset_right = 240.0
 offset_bottom = -578.0
 
-[node name="Tokens Label" type="RichTextLabel" parent="UI/Tokens" unique_id=941434020]
+[node name="Tokens Label" type="RichTextLabel" parent="GameContainer/GameViewport/main/UI/Tokens" unique_id=941434020]
 layout_mode = 0
 offset_left = -48.999996
 offset_right = 67.33333
@@ -196,7 +209,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Counter_T" type="RichTextLabel" parent="UI/Tokens" unique_id=1993169080]
+[node name="Counter_T" type="RichTextLabel" parent="GameContainer/GameViewport/main/UI/Tokens" unique_id=1993169080]
 layout_mode = 0
 offset_left = 164.125
 offset_right = 264.12476
@@ -209,7 +222,7 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Shop" type="Control" parent="UI" unique_id=546968798]
+[node name="Shop" type="Control" parent="GameContainer/GameViewport/main/UI" unique_id=546968798]
 layout_mode = 3
 anchors_preset = 0
 offset_left = 618.0
@@ -217,7 +230,7 @@ offset_top = -324.0
 offset_right = 618.0
 offset_bottom = -324.0
 
-[node name="GridContainer" type="GridContainer" parent="UI/Shop" unique_id=215359747]
+[node name="GridContainer" type="GridContainer" parent="GameContainer/GameViewport/main/UI/Shop" unique_id=215359747]
 layout_mode = 0
 offset_left = 20.0
 offset_right = 96.0
@@ -227,55 +240,55 @@ theme_override_constants/h_separation = 16
 theme_override_constants/v_separation = 4
 columns = 2
 
-[node name="Logo_Ticket" type="Panel" parent="UI/Shop/GridContainer" unique_id=1248874334]
+[node name="Logo_Ticket" type="Panel" parent="GameContainer/GameViewport/main/UI/Shop/GridContainer" unique_id=1248874334]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("10_grg3l")
 
-[node name="Logo_Coin" type="Panel" parent="UI/Shop/GridContainer" unique_id=1448787753]
+[node name="Logo_Coin" type="Panel" parent="GameContainer/GameViewport/main/UI/Shop/GridContainer" unique_id=1448787753]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("9_4kpch")
 
-[node name="Ticket_1" type="Panel" parent="UI/Shop/GridContainer" unique_id=1292870748]
+[node name="Ticket_1" type="Panel" parent="GameContainer/GameViewport/main/UI/Shop/GridContainer" unique_id=1292870748]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 theme = ExtResource("10_grg3l")
 theme_override_styles/panel = SubResource("StyleBoxTexture_frkhe")
 
-[node name="Coins_1" type="Panel" parent="UI/Shop/GridContainer" unique_id=976966577]
+[node name="Coins_1" type="Panel" parent="GameContainer/GameViewport/main/UI/Shop/GridContainer" unique_id=976966577]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 theme = ExtResource("10_grg3l")
 theme_override_styles/panel = SubResource("StyleBoxTexture_1p5hy")
 
-[node name="Ticket_2" type="Panel" parent="UI/Shop/GridContainer" unique_id=1753316733]
+[node name="Ticket_2" type="Panel" parent="GameContainer/GameViewport/main/UI/Shop/GridContainer" unique_id=1753316733]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 theme = ExtResource("10_grg3l")
 theme_override_styles/panel = SubResource("StyleBoxTexture_frkhe")
 
-[node name="Coins_2" type="Panel" parent="UI/Shop/GridContainer" unique_id=445382981]
+[node name="Coins_2" type="Panel" parent="GameContainer/GameViewport/main/UI/Shop/GridContainer" unique_id=445382981]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 theme = ExtResource("10_grg3l")
 theme_override_styles/panel = SubResource("StyleBoxTexture_1p5hy")
 
-[node name="Ticket_3" type="Panel" parent="UI/Shop/GridContainer" unique_id=316350753]
+[node name="Ticket_3" type="Panel" parent="GameContainer/GameViewport/main/UI/Shop/GridContainer" unique_id=316350753]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 theme = ExtResource("10_grg3l")
 theme_override_styles/panel = SubResource("StyleBoxTexture_frkhe")
 
-[node name="Coins_3" type="Panel" parent="UI/Shop/GridContainer" unique_id=11249894]
+[node name="Coins_3" type="Panel" parent="GameContainer/GameViewport/main/UI/Shop/GridContainer" unique_id=11249894]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 2
 theme = ExtResource("10_grg3l")
 theme_override_styles/panel = SubResource("StyleBoxTexture_1p5hy")
 
-[node name="Game Manager" type="Node2D" parent="." unique_id=1883958199]
+[node name="Game Manager" type="Node2D" parent="GameContainer/GameViewport/main" unique_id=1883958199]
 script = ExtResource("10_bmxlf")
