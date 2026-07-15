@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 @export var speed := 450.0
-@export var ball: CharacterBody2D
+
+@onready var ball = get_tree().get_first_node_in_group("ball")
 
 var locked_x: float
 

@@ -5,6 +5,10 @@ extends CharacterBody2D
 
 var coin_cooldown := 0.0
 
+var paddle_bounce = preload("res://Audio/sfx/random.wav")
+var wall_bounce = preload("res://Audio/sfx/blipSelect.wav")
+@onready var audio_player = $"../../Audio"
+
 func _ready():
 	velocity = Vector2.RIGHT.rotated(randf_range(-0.4, 0.4)) * speed
 
@@ -23,9 +27,12 @@ func _physics_process(delta):
 
 			# Add coin when hitting player paddle
 			if collider.is_in_group("player") and coin_cooldown <= 0:
+				audio_player.stream = paddle_bounce
+				audio_player.play()
 				coins += 1
 				coin_cooldown = 1.0
 				speed += 5
+				
 
 			# Bounce off paddle
 			velocity = Vector2(-sign(velocity.x), offset).normalized() * speed
@@ -42,3 +49,17 @@ func _physics_process(delta):
 			# Bounce off walls
 			velocity = velocity.bounce(collision.get_normal())
 			velocity = velocity.normalized() * speed
+			if collider.is_in_group("enemy"):
+				audio_player.stream = paddle_bounce
+				audio_player.play()
+			else:
+				audio_player.stream = wall_bounce
+				audio_player.play()
+
+
+
+func _on_goal_right_body_entered(body: Node2D) -> void:
+	visible = false
+	
+func _on_goal_left_body_entered(body: Node2D) -> void:
+	visible = false
