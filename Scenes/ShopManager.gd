@@ -1,62 +1,74 @@
 extends Control
 class_name ShopManager
+## Coordinates the coin-item shop: hands newly-collected items to the next
+## open coin slot, and reacts when the player clicks a slot to use an item.
+##
+## Coin slots are configured as arrays below so that adding another slot is
+## just a matter of adding another Panel/Button pair in the scene and another
+## entry to these two arrays - no other code needs to change.
 
-@onready var ball = $"../../Pong/Ball"
+const COINS_PER_TICKET := 5
+
+## The clickable slots, in the order they should be filled.
+@onready var coin_slots: Array[CoinSlot] = [
+	$Items_Coins/Coins_1/Button,
+	$Items_Coins/Coins_2/Button,
+	$Items_Coins/Coins_3/Button,
+]
+
+## Locked/disabled placeholders shown behind each coin slot until it holds an item.
+@onready var coin_slot_disabled_overlays: Array[CanvasItem] = [
+	$"Disable Buttons_Coins/Coins_1",
+	$"Disable Buttons_Coins/Coins_2",
+	$"Disable Buttons_Coins/Coins_3",
+]
+
+@onready var ball: Ball = $"../../Pong/Ball"
 
 var game_stage := 0
-
 var current_items_coin := 0
-
 var used_item := ""
-
 var ticket_spawning := false
 
 
-func _process(delta: float) -> void:
-	
-	if ball.coins == 5 and game_stage == 0:
+func _ready() -> void:
+	add_to_group("shop_manager")
+
+
+func _process(_delta: float) -> void:
+	if ball.coins >= COINS_PER_TICKET and game_stage == 0:
 		new_coin_item("Ticket")
 		game_stage += 1
-		
-		print("5 Coins reached", game_stage, current_items_coin, ball.coins)
 
-
-	if used_item != "":
+	if not used_item.is_empty():
 		match used_item:
 			"Ticket":
 				ticket_spawning = true
 				spawn_ticket()
 
 
-func new_coin_item(item_name: String):
+## Fills the next open coin slot with the given item, if any slot is free.
+func new_coin_item(item_name: String) -> void:
+	if current_items_coin >= coin_slots.size():
+		return  # All coin slots are already full.
 
-	match current_items_coin:
-
-		0:
-			var slot = get_node("$Items_Coins/Coins_1")
-			slot.set_item(item_name)
-
-		1:
-			var slot = get_node("$Items_Coins/Coins_2")
-			slot.set_item(item_name)
-
-		2:
-			var slot = get_node("$Items_Coins/Coins_3/Button")
-			slot.set_item(item_name)
-
-
+	coin_slots[current_items_coin].set_item(item_name)
+	coin_slot_disabled_overlays[current_items_coin].visible = false
 	current_items_coin += 1
 
 
-
-func use_item(item_name:String):
-
+## Called by a CoinSlot when the player clicks it to use its item.
+func use_item(slot: CoinSlot, item_name: String) -> void:
 	used_item = item_name
 
+	var slot_index := coin_slots.find(slot)
+	if slot_index != -1:
+		coin_slot_disabled_overlays[slot_index].visible = true
 
 
-func spawn_ticket():
+func spawn_ticket() -> void:
+	if not ticket_spawning:
+		return
 
-	if ticket_spawning:
-		print("Spawn ticket")
-		# Ticket spawning code here
+	# TODO: Implement ticket spawning once the ticket item is designed.
+	pass
