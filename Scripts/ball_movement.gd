@@ -5,6 +5,7 @@ class_name Ball
 
 @export var speed := 400.0
 @export var coins := 0
+@export var tickets := 0
 
 const INITIAL_LAUNCH_ANGLE_RANGE := 0.4
 const COIN_COOLDOWN_DURATION := 1.0
@@ -18,6 +19,7 @@ var coin_cooldown := 0.0
 var paddle_bounce := preload("res://Audio/sfx/random.wav")
 var wall_bounce := preload("res://Audio/sfx/blipSelect.wav")
 @onready var audio_player: AudioStreamPlayer = $"../../Audio"
+@onready var ticket_pickup: TicketPickup = $"../TicketPickup"
 
 
 func _ready() -> void:
@@ -63,6 +65,7 @@ func _physics_process(delta: float) -> void:
 			if collider.is_in_group("enemy"):
 				audio_player.stream = paddle_bounce
 				audio_player.play()
+				ticket_pickup.randomize_position()
 			else:
 				audio_player.stream = wall_bounce
 				audio_player.play()
