@@ -18,9 +18,9 @@ const COINS_PER_TICKET := 5
 
 ## Locked/disabled placeholders shown behind each coin slot until it holds an item.
 @onready var coin_slot_disabled_overlays: Array[CanvasItem] = [
-	$"Disable Buttons_Coins/Coins_1",
-	$"Disable Buttons_Coins/Coins_2",
-	$"Disable Buttons_Coins/Coins_3",
+	$Disabled_Coins/Coins_1,
+	$Disabled_Coins/Coins_2,
+	$Disabled_Coins/Coins_3,
 ]
 
 @onready var ball: Ball = $"../../Pong/Ball"
